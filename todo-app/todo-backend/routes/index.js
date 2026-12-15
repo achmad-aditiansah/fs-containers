@@ -3,6 +3,7 @@ const redis = require('../redis')
 const router = express.Router();
 
 const configs = require('../util/config')
+const { get } = require('../redis')
 
 let visits = 0
 
@@ -15,5 +16,13 @@ router.get('/', async (req, res) => {
     visits
   });
 });
+
+router.get('/statistics', async (req, res) => {
+  const count = await get('added_todos')
+
+  res.send({
+    added_todos: Number(count || 0)
+  })
+})
 
 module.exports = router;
