@@ -9,11 +9,16 @@ const TodoView = () => {
 
   const refreshTodos = async () => {
     const { data } = await axios.get('/todos')
-    setTodos(data)
+    setTodos(Array.isArray(data) ? data : [])
   }
 
   useEffect(() => {
-    refreshTodos()
+    const fetcheTodos = async () => {
+      const { data } = await axios.get('/todos')
+      setTodos(Array.isArray(data) ? data : [])
+    }
+
+    fetcheTodos()
   }, [])
 
   const createTodo = async (todo) => {
